@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>写给你 · 翁钰隆 ♥</title>
+<meta name="description" content="写给我最爱的人——翁钰隆。231天，只是一个开始。">
+<meta property="og:title" content="写给你 · 翁钰隆 ♥">
+<meta property="og:description" content="有些话，写下来比说出来更深情。第231天，写给最爱的你。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♥</text></svg>">
+<link rel="stylesheet" href="style.css">
+<style>
+  .letter-hero {
+    position: relative;
+    z-index: 2;
+    padding: 8rem 2rem 3rem;
+    text-align: center;
+  }
+
+  .letter-wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+
+  .paper {
+    background: linear-gradient(160deg, rgba(25, 8, 35, 0.95), rgba(15, 5, 22, 0.98));
+    border: 1px solid rgba(255, 105, 157, 0.25);
+    border-radius: 6px;
+    padding: 3rem 2.5rem;
+    position: relative;
+    box-shadow:
+      0 30px 60px rgba(0, 0, 0, 0.5),
+      0 0 60px rgba(255, 105, 157, 0.08),
+      inset 0 0 80px rgba(255, 105, 157, 0.02);
+  }
+
+  .paper::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 31px,
+      rgba(255, 105, 157, 0.03) 31px,
+      rgba(255, 105, 157, 0.03) 32px
+    );
+    pointer-events: none;
+    border-radius: 6px;
+  }
+
+  /* Wax seal */
+  .wax-seal {
+    position: absolute;
+    bottom: -20px;
+    right: 40px;
+    width: 55px;
+    height: 55px;
+    background: radial-gradient(circle at 40% 40%, #e8557f, #b03050);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: rgba(255, 255, 255, 0.8);
+    box-shadow:
+      0 6px 20px rgba(0, 0, 0, 0.4),
+      inset 0 -3px 6px rgba(0, 0, 0, 0.3),
+      inset 0 3px 6px rgba(255, 255, 255, 0.1);
+    z-index: 5;
+    animation: sealGlow 3s ease infinite;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .wax-seal:hover {
+    transform: scale(1.15) rotate(5deg);
+  }
+
+  @keyframes sealGlow {
+    0%, 100% { box-shadow: 0 6px 20px rgba(0,0,0,0.4), 0 0 15px rgba(255,105,157,0.3); }
+    50% { box-shadow: 0 6px 20px rgba(0,0,0,0.4), 0 0 30px rgba(255,105,157,0.6); }
+  }
+
+  .corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-color: rgba(255, 105, 157, 0.3);
+    border-style: solid;
+  }
+  .corner-tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+  .corner-tr { top: 12px; right: 12px; border-width: 1px 1px 0 0; }
+  .corner-bl { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; }
+  .corner-br { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+
+  .letter-body {
+    position: relative;
+    z-index: 2;
+    font-size: 1.08rem;
+    line-height: 2.1;
+    color: #d0c0d5;
+    text-align: justify;
+    letter-spacing: 0.03rem;
+  }
+
+  .letter-body .greeting {
+    font-size: 1.3rem;
+    color: var(--pink-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .letter-body p {
+    margin-bottom: 1rem;
+    text-indent: 2em;
+  }
+
+  .letter-signature {
+    position: relative;
+    z-index: 2;
+    margin-top: 2.5rem;
+    text-align: right;
+    color: var(--pink-light);
+    font-size: 1.15rem;
+  }
+
+  .letter-signature .sig-name {
+    font-size: 1.4rem;
+    margin-top: 0.5rem;
+    display: block;
+    background: linear-gradient(135deg, var(--pink), var(--purple-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .heart-break {
+    text-align: center;
+    margin: 1.5rem 0;
+    color: var(--pink);
+    font-size: 0.8rem;
+    letter-spacing: 0.5rem;
+    opacity: 0.5;
+  }
+
+  .photo-strip {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .photo-strip img {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid rgba(255,105,157,0.3);
+    transition: all var(--transition-bounce);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    cursor: pointer;
+  }
+
+  .photo-strip img:hover {
+    transform: translateY(-6px) scale(1.1);
+    border-color: var(--pink);
+    box-shadow: 0 8px 24px rgba(255,105,157,0.3);
+  }
+
+  /* Petals */
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    font-size: 1.2rem;
+    animation: petalFall linear forwards;
+    opacity: 0.7;
+  }
+
+  @keyframes petalFall {
+    0% { transform: translateY(-5vh) rotate(0deg) translateX(0); opacity: 0.7; }
+    100% { transform: translateY(105vh) rotate(720deg) translateX(80px); opacity: 0; }
+  }
+
+  .reveal-btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    margin: 1rem auto 2rem;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    letter-spacing: 0.2rem;
+    cursor: pointer;
+    transition: all var(--transition-bounce);
+    box-shadow: 0 4px 20px rgba(255,105,157,0.3);
+    font-family: inherit;
+  }
+
+  .reveal-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(255,105,157,0.5);
+  }
+
+  @media (max-width: 768px) {
+    .paper { padding: 2rem 1.5rem; }
+    .letter-body { font-size: 0.95rem; text-align: left; }
+    .photo-strip img { width: 55px; height: 55px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<div id="petalsLayer" style="position:fixed;inset:0;pointer-events:none;z-index:1;"></div>
+
+<nav class="nav">
+  <div class="nav-brand">♥ 我们</div>
+  <ul class="nav-links">
+    <li><a href="index.html">首页</a></li>
+    <li><a href="gallery.html">照片墙</a></li>
+    <li><a href="timeline.html">时间轴</a></li>
+    <li><a href="love-letter.html" class="active">写给你</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="letter-hero">
+  <p class="section-label">A Letter For You</p>
+  <h1 class="gradient-text-pink" style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 200; letter-spacing: 0.3rem;">写给我最爱的你</h1>
+  <p style="color: var(--text-dim); margin-top: 1rem;">有些话，写下来比说出来更深情</p>
+  <div style="margin-top: 1.5rem;">
+    <button class="reveal-btn" onclick="revealLetter()">💌 打开情书</button>
+  </div>
+</div>
+
+<div class="letter-wrapper">
+  <div class="paper" id="lovePaper" style="opacity: 0; transform: translateY(30px); transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <div class="letter-body">
+      <p class="greeting">亲爱的钰隆：</p>
+
+      <p>当你看到这封信的时候，我们已经在一起<span style="color: var(--pink-light); font-weight: 700;">231天</span>了。</p>
+
+      <p>我还记得2025年10月26日那天。也许那天看起来很普通，但对我来说——那天是我人生中最幸运的一天。因为那天，我遇见了你。不，应该说——那天，我们选择了彼此。</p>
+
+      <p>231天。听起来好像不长。但这231天里的每一个清晨、每一个夜晚、每一次想你、每一次见到你——都让我觉得，这是我人生中最真实、最美好的时光。</p>
+
+      <p>你问我爱你什么？</p>
+
+      <p>我爱你笑的样子。你笑起来的时候，眼睛里好像有星星。不管我心情多不好，看到你笑，一切都会变得好起来。</p>
+
+      <p>我爱你的善良。你对身边每一个人都那么好。你总是能看到别人身上最好的那一面。你让我变成了一个更好的人。</p>
+
+      <p>我爱和你在一起的每一分每一秒。哪怕什么都不做，只要你在身边——世界就是完整的。</p>
+
+      <div class="heart-break">♥ ♥ ♥</div>
+
+      <p>我知道，231天只是一个开始。未来还有很长的路要走。会有更多美好的日子，也可能会遇到困难。</p>
+
+      <p>但我想让你知道——不管发生什么，我都会在你身边。</p>
+
+      <p>我想和你一起看更多的日出日落。<br>
+      我想和你一起去更多的地方。<br>
+      我想和你一起经历更多的人生。<br>
+      我想和你有更多的231天——2310天，23100天……</p>
+
+      <p>你是我的幸运，我的选择，我的唯一。</p>
+
+      <p>谢谢你出现在我的生命里。</p>
+
+      <p>我爱你。<br>
+      比昨天多一点，比明天少一点。<br>
+      每一天，都会比前一天更爱你。</p>
+    </div>
+
+    <div class="letter-signature">
+      永远爱你的<br>
+      <span class="sig-name">♥ 我 ♥</span>
+      <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.5rem;">2026年6月14日 · 第231天</div>
+    </div>
+
+    <div class="wax-seal" title="我们的印记" onclick="revealLetter()">♥</div>
+  </div>
+
+  <!-- Photo memories -->
+  <div class="photo-strip reveal-on-scroll">
+    <img src="img/beea666221f93e6fb0e1096a400e6947.jpg" alt="我们" loading="lazy" onclick="openLightbox('beea666221f93e6fb0e1096a400e6947.jpg')">
+    <img src="img/29b2dc8e06569f1644b34bfa517097a5.jpg" alt="我们" loading="lazy" onclick="openLightbox('29b2dc8e06569f1644b34bfa517097a5.jpg')">
+    <img src="img/8e1733dfebf52ceb19a7c11b9634f3c6.jpg" alt="我们" loading="lazy" onclick="openLightbox('8e1733dfebf52ceb19a7c11b9634f3c6.jpg')">
+    <img src="img/4e13f978c85e2cb8ab807b79b28de550.jpg" alt="我们" loading="lazy" onclick="openLightbox('4e13f978c85e2cb8ab807b79b28de550.jpg')">
+    <img src="img/54aa0076f5f971bbe3ff90edcf0decdd.jpg" alt="我们" loading="lazy" onclick="openLightbox('54aa0076f5f971bbe3ff90edcf0decdd.jpg')">
+    <img src="img/7039df3fa207305e5adf2b643e97b6f2.jpg" alt="我们" loading="lazy" onclick="openLightbox('7039df3fa207305e5adf2b643e97b6f2.jpg')">
+  </div>
+</div>
+
+<div class="text-center" style="padding: 2rem; position: relative; z-index: 2;">
+  <a href="index.html" class="btn btn-outline">← 返回首页</a>
+  <a href="gallery.html" class="btn btn-outline" style="margin-left: 1rem;">🖼 照片墙</a>
+</div>
+
+<footer style="text-align: center; padding: 3rem; color: var(--text-dim); font-size: 0.8rem; letter-spacing: 0.2rem; position: relative; z-index: 2;">
+  Made with ♥ for 翁钰隆 · 2025.10.26 — Forever
+</footer>
+
+<button class="music-fab" title="播放音乐">♫</button>
+
+<script>
+// === Reveal Letter ===
+function revealLetter() {
+  var paper = document.getElementById('lovePaper');
+  if (!paper) return;
+  paper.style.opacity = '1';
+  paper.style.transform = 'translateY(0)';
+  spawnPetals();
+
+  var btn = document.querySelector('.reveal-btn');
+  if (btn) {
+    btn.style.opacity = '0';
+    btn.style.pointerEvents = 'none';
+    setTimeout(function() { btn.remove(); }, 1000);
+  }
+
+  setTimeout(function() {
+    paper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 300);
+}
+
+// === Rose Petals ===
+function spawnPetals() {
+  var layer = document.getElementById('petalsLayer');
+  if (!layer) return;
+  var petalTypes = ['🌸', '💮', '🌷', '🪷', '✿', '❀', '♥'];
+
+  for (var i = 0; i < 30; i++) {
+    (function(idx) {
+      setTimeout(function() {
+        var petal = document.createElement('span');
+        petal.className = 'petal';
+        petal.textContent = petalTypes[Math.floor(Math.random() * petalTypes.length)];
+        petal.style.left = Math.random() * 100 + '%';
+        petal.style.fontSize = (Math.random() * 1.5 + 0.8) + 'rem';
+        petal.style.animationDuration = (Math.random() * 5 + 6) + 's';
+        layer.appendChild(petal);
+        setTimeout(function() { petal.remove(); }, 12000);
+      }, idx * 100);
+    })(i);
+  }
+}
+
+// Auto-spawn petals periodically if letter revealed
+setInterval(function() {
+  var paper = document.getElementById('lovePaper');
+  if (paper && paper.style.opacity === '1') {
+    var layer = document.getElementById('petalsLayer');
+    if (layer && layer.children.length < 8) {
+      spawnPetals();
+    }
+  }
+}, 10000);
+
+// Click wax seal also reveals
+var seal = document.querySelector('.wax-seal');
+if (seal) {
+  seal.addEventListener('click', function(e) {
+    e.stopPropagation();
+    revealLetter();
+  });
+}
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

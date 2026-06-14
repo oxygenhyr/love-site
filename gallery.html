@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>照片墙 · 翁钰隆 ♥</title>
+<meta name="description" content="翁钰隆和我的照片墙 - 记录我们在一起的每一个甜蜜瞬间">
+<meta property="og:title" content="我们的照片墙 · 翁钰隆 ♥">
+<meta property="og:description" content="每一张照片，都是我们相爱的证据">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♥</text></svg>">
+<link rel="stylesheet" href="style.css">
+<style>
+  .gallery-hero {
+    position: relative;
+    z-index: 2;
+    padding: 8rem 2rem 4rem;
+    text-align: center;
+  }
+
+  .filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .filter-chip {
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    border: 1px solid rgba(255,105,157,0.2);
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    letter-spacing: 0.1rem;
+    transition: all var(--transition);
+  }
+
+  .filter-chip:hover,
+  .filter-chip.active {
+    border-color: var(--pink);
+    color: var(--pink-light);
+    background: rgba(255,105,157,0.08);
+    box-shadow: 0 0 16px rgba(255,105,157,0.15);
+  }
+
+  .gallery-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem 4rem;
+  }
+
+  @media (min-width: 900px) {
+    .gallery-masonry {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .gallery-masonry .gallery-item:nth-child(7n+1) {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .gallery-masonry .gallery-item:nth-child(5n+3) {
+      grid-row: span 2;
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<canvas id="heartParticles"></canvas>
+
+<nav class="nav">
+  <div class="nav-brand">♥ 我们</div>
+  <ul class="nav-links">
+    <li><a href="index.html">首页</a></li>
+    <li><a href="gallery.html" class="active">照片墙</a></li>
+    <li><a href="timeline.html">时间轴</a></li>
+    <li><a href="love-letter.html">写给你</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="gallery-hero">
+  <p class="section-label">Photo Gallery</p>
+  <h1 class="gradient-text-pink" style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 200; letter-spacing: 0.3rem;">我们的照片墙</h1>
+  <p style="color: var(--text-dim); margin-top: 1rem;">17张照片 · 17个相爱的瞬间</p>
+</div>
+
+<div class="filter-bar reveal-on-scroll">
+  <button class="filter-chip active" data-filter="all">💖 全部</button>
+  <button class="filter-chip" data-filter="set1">📸 第一卷</button>
+  <button class="filter-chip" data-filter="set2">📸 第二卷</button>
+</div>
+
+<div class="gallery-container">
+  <div class="gallery-masonry" id="galleryGrid"></div>
+</div>
+
+<div class="text-center" style="padding: 2rem; position: relative; z-index: 2;">
+  <a href="index.html" class="btn btn-outline">← 返回首页</a>
+  <a href="timeline.html" class="btn btn-outline" style="margin-left: 1rem;">📅 时间轴 →</a>
+</div>
+
+<footer style="text-align: center; padding: 3rem; color: var(--text-dim); font-size: 0.8rem; letter-spacing: 0.2rem; position: relative; z-index: 2;">
+  Made with ♥ for 翁钰隆 · 2025.10.26 — Forever
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox-overlay">
+  <span class="lightbox-close" onclick="event.stopPropagation(); closeLightbox()">✕</span>
+  <span class="lightbox-prev" onclick="event.stopPropagation(); lightboxPrev()">‹</span>
+  <img src="" alt="照片" onclick="event.stopPropagation()">
+  <span class="lightbox-next" onclick="event.stopPropagation(); lightboxNext()">›</span>
+</div>
+
+<button class="music-fab" title="播放音乐">♫</button>
+
+<script>
+// Use the global config from script.js
+var IMAGES = (typeof LOVE_CONFIG !== 'undefined') ? LOVE_CONFIG.imageList : [];
+var CAPTIONS = (typeof LOVE_CONFIG !== 'undefined') ? LOVE_CONFIG.captions : [];
+var SET1_COUNT = 4;  // First folder had 4 photos
+var SET2_START = 4;  // Second folder starts at index 4
+
+function buildGallery(filter) {
+  var grid = document.getElementById('galleryGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  IMAGES.forEach(function(img, i) {
+    // Determine which set this image belongs to
+    var set = i < SET1_COUNT ? 'set1' : 'set2';
+    if (filter !== 'all' && filter !== set) return;
+
+    var item = document.createElement('div');
+    item.className = 'gallery-item tilt-card reveal-on-scroll';
+    item.setAttribute('data-index', i);
+    item.onclick = function() { window.openLightbox(img); };
+
+    // Caption
+    var caption = CAPTIONS[i] || ('我们的回忆 #' + (i + 1));
+
+    item.innerHTML =
+      '<img src="img/' + img + '" alt="' + caption + '" loading="lazy">' +
+      '<div class="item-overlay">' +
+        '<span class="item-date">' + caption + '</span>' +
+        '<span class="item-caption">#' + (i + 1) + ' · ' + (set === 'set1' ? '第一卷' : '第二卷') + '</span>' +
+      '</div>';
+
+    grid.appendChild(item);
+  });
+
+  // Re-observe new elements for scroll reveal
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) entry.target.classList.add('revealed');
+    });
+  }, { threshold: 0.1 });
+
+  grid.querySelectorAll('.reveal-on-scroll').forEach(function(el) {
+    observer.observe(el);
+  });
+}
+
+// Filter buttons
+document.querySelectorAll('.filter-chip').forEach(function(chip) {
+  chip.addEventListener('click', function() {
+    document.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('active'); });
+    chip.classList.add('active');
+    buildGallery(chip.dataset.filter);
+  });
+});
+
+// Build gallery on load
+if (IMAGES.length > 0) {
+  buildGallery('all');
+} else {
+  // Fallback: if script.js hasn't loaded yet
+  window.addEventListener('load', function() {
+    IMAGES = LOVE_CONFIG.imageList;
+    CAPTIONS = LOVE_CONFIG.captions;
+    buildGallery('all');
+  });
+}
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
