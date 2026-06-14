@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>时间轴 · 翁钰隆 ♥</title>
+<meta name="description" content="翁钰隆和我一起走过的路 - 从2025年10月26日到今天，231天的故事">
+<meta property="og:title" content="我们一起走过的路 · 翁钰隆 ♥">
+<meta property="og:description" content="231天的故事，每一个节点都是爱的证明">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♥</text></svg>">
+<link rel="stylesheet" href="style.css">
+<style>
+  .timeline-hero {
+    position: relative;
+    z-index: 2;
+    padding: 8rem 2rem 4rem;
+    text-align: center;
+  }
+
+  .timeline-section-wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .timeline-photo-ring {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .timeline-photo-ring img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--pink);
+    box-shadow: 0 0 16px rgba(255,105,157,0.25);
+    transition: all var(--transition-bounce);
+  }
+
+  .timeline-photo-ring img:hover {
+    transform: translateY(-6px) scale(1.2);
+    box-shadow: 0 0 28px rgba(255,105,157,0.5);
+    z-index: 5;
+  }
+
+  .future-road {
+    position: relative;
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 2rem;
+    text-align: center;
+    z-index: 2;
+  }
+
+  .road-markers {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .road-marker {
+    text-align: center;
+    padding: 1.2rem;
+    min-width: 100px;
+  }
+
+  .road-marker .marker-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    animation: floatEmoji 3s ease infinite;
+  }
+
+  .road-marker:nth-child(2) .marker-icon { animation-delay: 0.4s; }
+  .road-marker:nth-child(3) .marker-icon { animation-delay: 0.8s; }
+  .road-marker:nth-child(4) .marker-icon { animation-delay: 1.2s; }
+  .road-marker:nth-child(5) .marker-icon { animation-delay: 1.6s; }
+
+  .road-marker .marker-label {
+    color: var(--text-bright);
+    font-size: 0.9rem;
+  }
+
+  .road-marker .marker-date {
+    color: var(--pink-light);
+    font-size: 0.75rem;
+    margin-top: 0.2rem;
+  }
+
+  @media (max-width: 768px) {
+    .timeline-vertical::before { left: 1.5rem; }
+    .timeline-node,
+    .timeline-node:nth-child(odd),
+    .timeline-node:nth-child(even) {
+      width: calc(100% - 3rem);
+      margin-left: 3rem !important;
+      text-align: left;
+      padding: 0.8rem 1rem;
+    }
+    .timeline-node::before,
+    .timeline-node:nth-child(odd)::before,
+    .timeline-node:nth-child(even)::before {
+      left: -1.75rem !important;
+      right: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<canvas id="heartParticles"></canvas>
+
+<nav class="nav">
+  <div class="nav-brand">♥ 我们</div>
+  <ul class="nav-links">
+    <li><a href="index.html">首页</a></li>
+    <li><a href="gallery.html">照片墙</a></li>
+    <li><a href="timeline.html" class="active">时间轴</a></li>
+    <li><a href="love-letter.html">写给你</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="timeline-hero">
+  <p class="section-label">Our Journey</p>
+  <h1 class="gradient-text-pink" style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 200; letter-spacing: 0.3rem;">我们一起走过的路</h1>
+  <p style="color: var(--text-dim); margin-top: 1rem;">从相遇那天起，每一天都是新的里程碑</p>
+</div>
+
+<div class="timeline-section-wrap">
+  <div class="timeline-vertical">
+
+    <div class="timeline-node">
+      <div class="timeline-date">💕 2025年10月26日</div>
+      <div class="timeline-card">
+        <h3>我们在一起了</h3>
+        <p>那一天，秋天的风吹来了你。从那一刻起，世界变得不一样了。你就是我一直在等的那个人。</p>
+      </div>
+    </div>
+
+    <div class="timeline-node">
+      <div class="timeline-date">🌙 2025年11月26日</div>
+      <div class="timeline-card">
+        <h3>一个月纪念</h3>
+        <p>30天，不长不短。但每一天都让我更确定——你就是我想一起走下去的那个人。</p>
+      </div>
+    </div>
+
+    <div class="timeline-node">
+      <div class="timeline-date">🎄 2025年12月25日</div>
+      <div class="timeline-card">
+        <h3>第一个圣诞节</h3>
+        <p>和你一起的圣诞节，不需要什么礼物。你就是最好的礼物，温暖了我整个冬天。</p>
+      </div>
+    </div>
+
+    <div class="timeline-node">
+      <div class="timeline-date">🎆 2025年12月31日 → 2026年1月1日</div>
+      <div class="timeline-card">
+        <h3>一起跨年</h3>
+        <p>新的一年，第一个和你说"新年快乐"的人是我。希望以后每一年，跨年的时候你都在我身边。</p>
+      </div>
+    </div>
+
+    <div class="timeline-node">
+      <div class="timeline-date">🌹 2026年2月14日</div>
+      <div class="timeline-card">
+        <h3>第一个情人节</h3>
+        <p>所有的浪漫都想给你。你是我的唯一，也是我的所有。</p>
+      </div>
+    </div>
+
+    <div class="timeline-node">
+      <div class="timeline-date">🌟 2026年4月26日</div>
+      <div class="timeline-card">
+        <h3>半年纪念 · 180天</h3>
+        <p>半年了！我们的故事越写越长，也越写越甜。和你在一起的每一天都值得纪念。</p>
+      </div>
+    </div>
+
+    <div class="timeline-node">
+      <div class="timeline-date">💖 2026年6月14日</div>
+      <div class="timeline-card">
+        <h3>第231天 · 今天</h3>
+        <p>231个日日夜夜。每一分每一秒都因为你而变得特别。而这才刚刚开始。</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Future -->
+<div class="future-road">
+  <div class="section-header reveal-on-scroll">
+    <span class="section-label">To Be Continued</span>
+    <h2 class="section-title">✨ 继续向前走 ✨</h2>
+    <div class="section-divider"><span>♥</span></div>
+    <p style="color: var(--text-dim); margin-top: 1rem;">每一天都是新的开始，每一天都比昨天更爱你</p>
+  </div>
+
+  <div class="road-markers reveal-on-scroll">
+    <div class="road-marker">
+      <span class="marker-icon">🎯</span>
+      <div class="marker-label">一周年</div>
+      <div class="marker-date">2026.10.26</div>
+    </div>
+    <div class="road-marker">
+      <span class="marker-icon">💝</span>
+      <div class="marker-label">500天</div>
+      <div class="marker-date">2027.03.09</div>
+    </div>
+    <div class="road-marker">
+      <span class="marker-icon">💍</span>
+      <div class="marker-label">两周年</div>
+      <div class="marker-date">2027.10.26</div>
+    </div>
+    <div class="road-marker">
+      <span class="marker-icon">🏠</span>
+      <div class="marker-label">我们的家</div>
+      <div class="marker-date">未来某天</div>
+    </div>
+    <div class="road-marker">
+      <span class="marker-icon">♾️</span>
+      <div class="marker-label">永远</div>
+      <div class="marker-date">Forever</div>
+    </div>
+  </div>
+
+  <div class="timeline-photo-ring">
+    <img src="img/29b2dc8e06569f1644b34bfa517097a5.jpg" alt="" loading="lazy">
+    <img src="img/5827e3e63209ef725527905bd6b7e4b2.jpg" alt="" loading="lazy">
+    <img src="img/8e1733dfebf52ceb19a7c11b9634f3c6.jpg" alt="" loading="lazy">
+    <img src="img/4e13f978c85e2cb8ab807b79b28de550.jpg" alt="" loading="lazy">
+    <img src="img/7039df3fa207305e5adf2b643e97b6f2.jpg" alt="" loading="lazy">
+    <img src="img/54aa0076f5f971bbe3ff90edcf0decdd.jpg" alt="" loading="lazy">
+  </div>
+</div>
+
+<!-- Countdown -->
+<div class="text-center" style="position: relative; z-index: 2; padding: 3rem 2rem;">
+  <div class="section-header reveal-on-scroll">
+    <span class="section-label">Next Milestone</span>
+    <h2 class="section-title">距离一周年还有</h2>
+    <div class="section-divider"><span>♥</span></div>
+  </div>
+
+  <div class="countdown-grid reveal-on-scroll">
+    <div class="countdown-item">
+      <span class="countdown-num">0</span>
+      <span class="countdown-label">天</span>
+    </div>
+    <div class="countdown-item">
+      <span class="countdown-num">00</span>
+      <span class="countdown-label">时</span>
+    </div>
+    <div class="countdown-item">
+      <span class="countdown-num">00</span>
+      <span class="countdown-label">分</span>
+    </div>
+    <div class="countdown-item">
+      <span class="countdown-num">00</span>
+      <span class="countdown-label">秒</span>
+    </div>
+  </div>
+  <p style="color: var(--pink-light); margin-top: 0.5rem; font-size: 0.85rem;">2026年10月26日</p>
+</div>
+
+<div class="text-center" style="padding: 2rem; position: relative; z-index: 2;">
+  <a href="index.html" class="btn btn-outline">← 返回首页</a>
+  <a href="love-letter.html" class="btn btn-primary" style="margin-left: 1rem;">💌 写给你 →</a>
+</div>
+
+<footer style="text-align: center; padding: 3rem; color: var(--text-dim); font-size: 0.8rem; letter-spacing: 0.2rem; position: relative; z-index: 2;">
+  Made with ♥ for 翁钰隆 · 2025.10.26 — Forever
+</footer>
+
+<button class="music-fab" title="播放音乐">♫</button>
+
+<script src="script.js"></script>
+</body>
+</html>
